@@ -24,20 +24,22 @@ const NavigationButtons = ({
       {showBack && (
         <button
           onClick={handleBack}
-          className="flex items-center text-logoGreen hover:text-logoGreenHover transition-colors duration-200"
+          className="group flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-xl border border-accent-green/30 hover:bg-white hover:shadow-modern-hover transition-all duration-200"
           title="Volver atrás"
         >
-          <IoArrowBackCircle className="text-4xl sm:text-5xl" />
+          <IoArrowBackCircle className="text-2xl text-accent-green group-hover:text-accent-warm transition-colors duration-200" />
+          <span className="text-sm font-medium text-text-primary hidden sm:block">Volver</span>
         </button>
       )}
       
       {showHome && (
         <Link
           href={homeUrl}
-          className="flex items-center text-logoGreen hover:text-logoGreenHover transition-colors duration-200"
+          className="group flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-xl border border-accent-green/30 hover:bg-white hover:shadow-modern-hover transition-all duration-200"
           title="Ir al inicio"
         >
-          <FaHome className="text-3xl sm:text-4xl" />
+          <FaHome className="text-xl text-accent-green group-hover:text-accent-warm transition-colors duration-200" />
+          <span className="text-sm font-medium text-text-primary hidden sm:block">Inicio</span>
         </Link>
       )}
     </div>

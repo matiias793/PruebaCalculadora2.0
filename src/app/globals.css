@@ -3,34 +3,188 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f9ff;
+  --foreground: #1e293b;
+  --primary: #60A5FA;
+  --primary-hover: #3B82F6;
+  --primary-light: #93C5FD;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --border: #86efac;
+  --text-primary: #1e293b;
+  --text-secondary: #059669;
+  --text-muted: #10b981;
+  --accent-warm: #34d399;
+  --accent-orange: #f59e0b;
+  --accent-yellow: #fbbf24;
+  --accent-green: #10b981;
+  --accent-pink: #ec4899;
+  --accent-blue: #3b82f6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --border: #059669;
+    --text-primary: #f1f5f9;
+    --text-secondary: #34d399;
+    --text-muted: #6ee7b7;
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Tipografía moderna */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* Efectos de hover suaves */
+.hover-lift {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Botones modernos */
+.btn-modern {
+  @apply px-6 py-3 rounded-xl font-medium transition-all duration-200;
+  @apply hover:shadow-lg active:scale-95;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply btn-modern bg-logoGreen text-white;
+  @apply hover:bg-logoGreenHover focus:ring-logoGreen;
+}
+
+.btn-secondary {
+  @apply btn-modern bg-white text-logoGreen border border-logoGreen;
+  @apply hover:bg-logoGreen hover:text-white focus:ring-logoGreen;
+}
+
+/* Cards modernas */
+.card-modern {
+  @apply bg-white rounded-2xl border border-border;
+  @apply hover-lift;
+  @apply shadow-sm hover:shadow-xl;
+  @apply transition-all duration-300;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+/* Inputs modernos */
+.input-modern {
+  @apply w-full px-4 py-3 rounded-xl border border-border;
+  @apply bg-white text-text-primary placeholder-text-muted;
+  @apply focus:outline-none focus:ring-2 focus:ring-logoGreen focus:border-transparent;
+  @apply transition-all duration-200;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+/* Selectores modernos */
+.select-modern {
+  @apply input-modern appearance-none;
+  @apply bg-white bg-no-repeat bg-right pr-12;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-size: 1.5em 1.5em;
+}
+
+/* Navegación moderna */
+.nav-modern {
+  @apply flex items-center gap-2 px-4 py-2 rounded-xl;
+  @apply text-text-secondary hover:text-text-primary;
+  @apply hover:bg-surface-hover transition-all duration-200;
+}
+
+/* Tabs modernos */
+.tabs-modern {
+  @apply flex space-x-1 p-1 bg-accent-green/20 rounded-xl;
+}
+
+.tab-modern {
+  @apply flex-1 px-4 py-2 text-sm font-medium rounded-lg;
+  @apply text-text-secondary hover:text-text-primary;
+  @apply transition-all duration-200;
+}
+
+.tab-modern.active {
+  @apply bg-white text-logoGreen shadow-sm;
+}
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Mejoras para móvil */
+@media (max-width: 640px) {
+  .btn-modern {
+    @apply px-4 py-3 text-sm;
+  }
+  
+  .card-modern {
+    @apply rounded-xl;
+  }
+  
+  .input-modern {
+    @apply px-3 py-2.5 text-sm;
   }
 }
 
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optimización para pantallas táctiles */
+@media (hover: none) and (pointer: coarse) {
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+/* Estilos específicos para selectores */
+select option {
+  @apply text-text-primary bg-white;
+  @apply hover:bg-surface-hover;
+}
+
+select:focus option:checked {
+  @apply bg-logoGreen text-white;
+}
+
+/* Video wrapper mejorado */
 .video-wrapper {
   position: relative;
-  padding-top: 56.25%; /* Relación de aspecto 16:9 */
+  padding-top: 56.25%;
   height: 0;
   overflow: hidden;
+  border-radius: 1rem;
 }
 
 .video-wrapper iframe,
@@ -40,110 +194,63 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
+  border-radius: 1rem;
 }
 
-/* Estilos para los selectores del menú semanal */
-select option {
-  color: black !important;
-  background-color: white !important;
+/* Gradientes verdes claros */
+.gradient-bg {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dcfce7 50%, #bbf7d0 100%);
 }
 
-select:focus option:checked {
-  color: black !important;
-  background-color: #e5e7eb !important;
+.gradient-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 50%, #dcfce7 100%);
 }
 
-select:focus option:hover {
-  color: black !important;
-  background-color: #f3f4f6 !important;
+.gradient-warm {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dcfce7 100%);
 }
 
-/* Mejoras para experiencia móvil */
-@media (max-width: 640px) {
-  /* Mejorar el tamaño de los botones táctiles */
-  button {
-    min-height: 44px;
-  }
-  
-  /* Optimizar espaciado en móvil */
-  .tabs button {
-    min-height: 60px;
-  }
-  
-  /* Mejorar legibilidad del texto */
-  h1, h2, h3 {
-    line-height: 1.2;
-  }
-  
-  /* Optimizar imágenes responsivas */
-  img {
-    max-width: 100%;
-    height: auto;
-  }
+/* Sombras verdes */
+.shadow-modern {
+  box-shadow: 0 1px 3px 0 rgba(16, 185, 129, 0.2), 0 1px 2px 0 rgba(16, 185, 129, 0.1);
 }
 
-/* Mejorar la experiencia de scroll en móvil */
-html {
-  scroll-behavior: smooth;
+.shadow-modern-hover {
+  box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.2), 0 10px 10px -5px rgba(16, 185, 129, 0.1);
 }
 
-/* Optimizar para pantallas táctiles */
-@media (hover: none) and (pointer: coarse) {
-  .hover\:shadow-lg:hover {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  }
+/* Efectos especiales */
+.bounce-gentle {
+  animation: bounceGentle 2s infinite;
 }
 
-/* Mejoras específicas para selectores en móvil */
-@media (max-width: 768px) {
-  select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.7rem center;
-    background-size: 1em;
-    padding-right: 2.5rem;
-  }
-  
-  /* Mejorar la visibilidad del texto seleccionado */
-  select option {
-    color: #111827 !important;
-    background-color: white !important;
-    padding: 8px 12px;
-  }
-  
-  select option:checked {
-    background-color: #f3f4f6 !important;
-    font-weight: 500;
-  }
-  
-  /* Indicador visual para filtros activos */
-  select[style*="font-weight: 500"] {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 1px #3b82f6;
-  }
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
-/* Mejorar la experiencia de los selectores en general */
-select {
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+.pulse-warm {
+  animation: pulseWarm 2s infinite;
 }
 
-select:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+@keyframes pulseWarm {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
 }
 
-/* Estilos para opciones de select */
-select option {
-  padding: 8px 12px;
-  font-size: 14px;
+/* Colores de acento para diferentes secciones */
+.accent-breakfast {
+  background: linear-gradient(135deg, #f0f9ff 0%, #fbbf24 100%);
 }
 
-select option:hover {
-  background-color: #f3f4f6;
+.accent-lunch {
+  background: linear-gradient(135deg, #f0f9ff 0%, #10b981 100%);
+}
+
+.accent-snack {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ec4899 100%);
+}
+
+.accent-admin {
+  background: linear-gradient(135deg, #f0f9ff 0%, #3b82f6 100%);
 }
